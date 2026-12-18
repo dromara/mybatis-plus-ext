@@ -91,6 +91,7 @@ public class DataSourceManager {
      * @param entity 变化的数据实体
      * @param fields 具体产生变更需要对外通知更新的字段
      */
+    @SafeVarargs
     public static <E> void triggerUpdate(E entity, SFunction<E, ?>... fields) {
 
         EntityUpdateDto<E> entityUpdateDto = EntityUpdateDto.create(entity, fields);
